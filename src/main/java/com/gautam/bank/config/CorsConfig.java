@@ -16,7 +16,7 @@ public class CorsConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(List.of("http://localhost:4300","http://localhost:5100"));
+        configuration.setAllowedOrigins(List.of("http://localhost:4300","https://digital-bank-ui.vercel.app"));
 
         configuration.setAllowedMethods(List.of(
                 "GET",

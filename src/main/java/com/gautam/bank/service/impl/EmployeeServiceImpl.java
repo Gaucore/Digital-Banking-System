@@ -1,6 +1,7 @@
 package com.gautam.bank.service.impl;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import org.springframework.boot.actuate.endpoint.SecurityContext;
 import org.springframework.context.support.BeanDefinitionDsl.Role;
@@ -89,6 +90,10 @@ public class EmployeeServiceImpl implements EmployeeService {
         return employeeMapper.toResponse(employee);
     }
 
-  
+    @Override
+    public List<EmployeeResponse> getEmployee() {
+        List<Employee> employees = employeeRepository.findAll();
+        return employeeMapper.toResponse(employees);
+    }
 
 }

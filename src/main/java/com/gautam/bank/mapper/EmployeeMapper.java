@@ -1,5 +1,7 @@
 package com.gautam.bank.mapper;
 
+import java.util.List;
+
 import org.springframework.stereotype.Component;
 
 import com.gautam.bank.dto.request.employee.CreateEmployeeRequest;
@@ -48,4 +50,11 @@ public class EmployeeMapper {
                 .status(employee.getUser().getStatus().name())
                 .build();
     }
+
+    public List<EmployeeResponse> toResponse(List<Employee> employees) {
+        return employees.stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
 }

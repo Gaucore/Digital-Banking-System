@@ -36,6 +36,12 @@ public class EmployeeController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+    @GetMapping
+    public ResponseEntity<List<EmployeeResponse>> getEmployee() {
+        List<EmployeeResponse> response = employeeService.getEmployee();
+        return ResponseEntity.ok(response);
+    }
+
     @GetMapping("/profile")
     public ResponseEntity<EmployeeResponse> getProfile() {
         EmployeeResponse response = employeeService.getProfile();
