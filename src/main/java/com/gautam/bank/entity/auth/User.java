@@ -41,6 +41,9 @@ public class User extends BaseEntity {
 
     private UserStatus status;
 
+    @Column(name = "transaction_pin")
+    private String transactionPin;
+
     // @Column(nullable = false, updatable = false)
     // private LocalDateTime createAt;
 }

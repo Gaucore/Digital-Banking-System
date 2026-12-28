@@ -62,4 +62,7 @@ public class Account extends BaseEntity {
     @OneToMany(mappedBy = "account", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Transaction> transactions;
 
+    @Column(name = "qr_token", unique = true, length = 100)
+    private String qrToken;
+
 }

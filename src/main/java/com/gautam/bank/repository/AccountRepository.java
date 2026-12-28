@@ -31,4 +31,6 @@ public interface AccountRepository extends JpaRepository<Account, Long> {
 
     Optional<Account> findFirstByCustomerOrderByIdAsc(Customer customer);
 
+    Optional<Account> findByQrToken(String qrToken);
+
 }

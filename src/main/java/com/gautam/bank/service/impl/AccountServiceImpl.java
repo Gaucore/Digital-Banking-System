@@ -16,6 +16,7 @@ import com.gautam.bank.repository.AccountRepository;
 import com.gautam.bank.repository.CustomerRepository;
 import com.gautam.bank.service.AccountService;
 import com.gautam.bank.service.CodeSequenceService;
+import com.gautam.bank.util.qrgenerate.QrTokenGenerator;
 
 import jakarta.transaction.Transactional;
 import lombok.Builder;
@@ -44,12 +45,13 @@ public class AccountServiceImpl implements AccountService {
         account.setBalance(BigDecimal.ZERO);
         account.setAccountStatus(AccountStatus.ACTIVE);
         account.setAccountNumber(codeSequenceService.generateAccountNumber());
+        account.setQrToken(QrTokenGenerator.generate());
         Account savedAccount = accountRepository.save(account);
         return accountMapper.toResponse(savedAccount);
     }
 
-    @Override 
-    public List<AccountResponse> getAllAccounts(){
+    @Override
+    public List<AccountResponse> getAllAccounts() {
         return accountRepository.findAll().stream().map(accountMapper::toResponse).toList();
     }
 }
